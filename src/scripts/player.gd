@@ -25,6 +25,8 @@ const SLOW_MOTION = 0.25
 const AIM_ZOOM = 1.15
 const ZOOM_SPEED = 12.0
 const CHARGE_CIRCLE_GAP = 14.0
+const SHAKE_STRENGTH = 8.0
+const SHAKE_TIME = 0.4
 
 var started = false
 var alive = true
@@ -133,4 +135,11 @@ func spawn_pellets(direction: Vector2) -> void:
 func die() -> void:
 	alive = false
 	Engine.time_scale = 1.0
+	shake_camera()
 	died.emit()
+
+func shake_camera() -> void:
+	var rest := camera.offset
+	var shake := func(strength: float) -> void:
+		camera.offset = rest + Vector2(randf_range(-strength, strength), randf_range(-strength, strength))
+	create_tween().tween_method(shake, SHAKE_STRENGTH, 0.0, SHAKE_TIME)

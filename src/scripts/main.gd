@@ -11,7 +11,7 @@ const PIPE_SPACING = 360.0
 const SPAWN_AHEAD = 600.0
 const PIXELS_PER_METER = 32.0
 const DEATH_PAUSE = 0.3
-const SCORE_TWEEN_TIME = 1.0
+const SCORE_TWEEN_TIME = 1.6
 const GAP_MIN_Y = -70.0
 const GAP_MAX_Y = 60.0
 
