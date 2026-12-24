@@ -38,7 +38,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("shoot") and alive:
 		Engine.time_scale = SLOW_MOTION
 		held_time = 0.0
-	if event.is_action_released("shoot"):
+	if event.is_action_released("shoot") and Engine.time_scale < 1.0:
 		Engine.time_scale = 1.0
 		shoot(clampf(held_time / CHARGE_TIME, 0.0, 1.0))
 
