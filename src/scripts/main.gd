@@ -9,7 +9,8 @@ const DeathMarker = preload("res://src/scenes/game/death_marker.tscn")
 const NamePrompt = preload("res://src/scenes/ui/name_prompt.tscn")
 
 const FIRST_PIPE_X = 300.0
-const PIPE_SPACING = 360.0
+const MIN_PIPE_SPACING = 220.0
+const MAX_PIPE_SPACING = 400.0
 const SPAWN_AHEAD = 600.0
 const PIXELS_PER_METER = 32.0
 const DEATH_PAUSE = 0.3
@@ -46,7 +47,7 @@ func spawn_pipes() -> void:
 		var pipes := Pipes.instantiate()
 		pipes.position = Vector2(next_pipe_x, randf_range(GAP_MIN_Y, GAP_MAX_Y))
 		add_child(pipes)
-		next_pipe_x += PIPE_SPACING
+		next_pipe_x += randf_range(MIN_PIPE_SPACING, MAX_PIPE_SPACING)
 
 func to_meters(x: float) -> int:
 	return int(maxf(x - start_x, 0.0) / PIXELS_PER_METER)
