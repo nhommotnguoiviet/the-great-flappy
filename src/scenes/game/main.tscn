@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dgkc05w27os88" path="res://assets/sprites/tileset.png" id="1_4v3vr"]
 [ext_resource type="PackedScene" uid="uid://b5yamw7vstbpc" path="res://src/scenes/game/player.tscn" id="1_fmq06"]
 [ext_resource type="Script" uid="uid://57vq8rwkwowf" path="res://src/scripts/main.gd" id="2_main"]
+[ext_resource type="FontFile" uid="uid://c4lq6tdu4i5m2" path="res://assets/fonts/flappy-bird.ttf" id="3_font"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cofp1"]
 texture = ExtResource("1_4v3vr")
@@ -44,3 +45,19 @@ shape = SubResource("WorldBoundaryShape2D_top")
 [node name="Bottom" type="CollisionShape2D" parent="Borders" unique_id=60702165]
 position = Vector2(0, 160)
 shape = SubResource("WorldBoundaryShape2D_bottom")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1256726471]
+
+[node name="Distance" type="Label" parent="HUD" unique_id=113617822]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 16.0
+offset_bottom = 64.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 32
+text = "0 m"
+horizontal_alignment = 1

@@ -6,9 +6,6 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_agoax"]
 size = Vector2(32, 200)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_78ao3"]
-size = Vector2(1, 160)
-
 [node name="Pipes" type="Node2D" unique_id=1664210649]
 script = ExtResource("2_script")
 
@@ -30,11 +27,3 @@ flip_v = true
 
 [node name="Collision" type="CollisionShape2D" parent="BottomPipe" unique_id=211783600]
 shape = SubResource("RectangleShape2D_agoax")
-
-[node name="ScoreZone" type="Area2D" parent="." unique_id=2010881629]
-collision_layer = 0
-collision_mask = 2
-
-[node name="Collision" type="CollisionShape2D" parent="ScoreZone" unique_id=338064311]
-rotation = -0.0040960982
-shape = SubResource("RectangleShape2D_78ao3")
