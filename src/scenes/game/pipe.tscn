@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://buqam35j3ma0"]
 
 [ext_resource type="Texture2D" uid="uid://k187xft30mf" path="res://assets/sprites/pipe.png" id="1_78ao3"]
+[ext_resource type="Script" path="res://src/scripts/pipe.gd" id="2_script"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_agoax"]
 size = Vector2(32, 200)
@@ -9,6 +10,7 @@ size = Vector2(32, 200)
 size = Vector2(1, 160)
 
 [node name="Pipes" type="Node2D" unique_id=1664210649]
+script = ExtResource("2_script")
 
 [node name="TopPipe" type="StaticBody2D" parent="." unique_id=713871794]
 position = Vector2(0, -180)
