@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b5yamw7vstbpc"]
+
+[ext_resource type="Script" uid="uid://bywgw4wnd5dlr" path="res://src/scripts/player.gd" id="1_5cg1y"]
+[ext_resource type="Texture2D" uid="uid://babhp3n44njkp" path="res://assets/sprites/flappy-bird.png" id="1_augp5"]
+[ext_resource type="Texture2D" uid="uid://bdr6xygiu6qi8" path="res://assets/sprites/shotgun.png" id="3_3u5dg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h38y2"]
+size = Vector2(24, 20)
+
+[node name="Player" type="CharacterBody2D" unique_id=786630957]
+script = ExtResource("1_5cg1y")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=647884040]
+position = Vector2(0, -10)
+texture = ExtResource("1_augp5")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=265677503]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_h38y2")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1292766342]
+offset = Vector2(120, 0)
+limit_top = -180
+limit_bottom = 180
+
+[node name="Shotgun" type="Node2D" parent="." unique_id=1215238933]
+
+[node name="ShotgunSprite" type="Sprite2D" parent="Shotgun" unique_id=836022713]
+position = Vector2(75, 0)
+texture = ExtResource("3_3u5dg")
+
+[node name="Nozzle" type="Node2D" parent="Shotgun" unique_id=142067831]
+position = Vector2(75, -5)
