@@ -2,20 +2,17 @@ extends Node
 
 signal deaths_loaded(loaded: Array[Dictionary])
 
-# The publishable key is meant to ship with the game. Never put a secret key here.
 const URL = "https://xcvmvibfededqlhuuflx.supabase.co/rest/v1/deaths"
 const KEY = "sb_publishable_It1IE0malMx74brYoAFlDA_L1QuSgkf"
 const MAX_DEATHS = 200
 const TIMEOUT = 10.0
 const SAVE_PATH = "user://player.cfg"
 
-# Kept here so markers survive the scene reload on restart. Newest first.
 var deaths: Array[Dictionary] = []
 var player_name = ""
 var has_chosen_name = false
 
 func _ready() -> void:
-	# Keep loading while the name prompt pauses the game.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	load_player_name()
 	fetch_deaths()
@@ -51,7 +48,6 @@ func submit_death(x: int) -> void:
 	var row := {"x": x, "name": player_name if player_name else null}
 	send(HTTPClient.METHOD_POST, URL, JSON.stringify(row))
 
-# Returns the response body, or an empty string if the request failed.
 func send(method: HTTPClient.Method, url: String, data := "") -> String:
 	var http := HTTPRequest.new()
 	http.timeout = TIMEOUT

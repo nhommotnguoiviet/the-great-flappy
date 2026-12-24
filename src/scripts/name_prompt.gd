@@ -6,7 +6,6 @@ extends CenterContainer
 var not_allowed = RegEx.create_from_string("[^A-Za-z0-9 _-]")
 
 func _ready() -> void:
-	# The game waits while the player types.
 	get_tree().paused = true
 	input.text = DeathApi.player_name
 	input.text_changed.connect(_on_text_changed)

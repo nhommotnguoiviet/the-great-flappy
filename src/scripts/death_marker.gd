@@ -1,6 +1,6 @@
 extends Node2D
 
-const BASE_ALPHA = 0.4
+const BASE_ALPHA = 0.7
 const ALPHA_PER_DEATH = 0.1
 
 @onready var distance_label: Label = $Distance
@@ -11,7 +11,6 @@ const ALPHA_PER_DEATH = 0.1
 var count = 0
 
 func _ready() -> void:
-	# Keep text readable over the lines of nearby markers.
 	distance_label.z_index = 1
 	name_label.z_index = 1
 	hide_text()
@@ -36,6 +35,5 @@ func has_text() -> bool:
 func set_text(label: Label, text: String) -> void:
 	label.text = text
 	label.show()
-	# The labels read downwards, so long text is moved up to end at the ground.
 	label.size.x = label.get_minimum_size().x
 	label.position.y = -label.size.x

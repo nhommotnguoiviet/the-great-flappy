@@ -54,12 +54,10 @@ func to_meters(x: float) -> int:
 func add_death_markers(deaths: Array[Dictionary]) -> void:
 	for death in deaths:
 		var marker := add_death_marker(death.x)
-		# Newest deaths come first, so they win when text would overlap.
 		if markers_with_text_near(marker).is_empty():
 			marker.show_text(death.name, to_meters(death.x))
 
 func add_death_marker(x: int) -> Node2D:
-	# Deaths close together share one marker, which gets more solid.
 	var slot := roundi(x / MARKER_SPACING)
 	if not markers.has(slot):
 		var marker := DeathMarker.instantiate()
@@ -79,7 +77,6 @@ func ask_name() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not player.started and event is InputEventKey and event.pressed and event.keycode == KEY_N:
-		# Stop this key press from being typed into the prompt.
 		get_viewport().set_input_as_handled()
 		ask_name()
 
@@ -95,7 +92,6 @@ func _on_player_died() -> void:
 	marker.show_text(DeathApi.player_name, to_meters(death_x))
 	DeathApi.submit_death(death_x)
 
-	# Stop just above the restart text so the two don't overlap.
 	var target_y := restart_label.position.y - distance_label.size.y
 	var tween := create_tween()
 	tween.tween_property(distance_label, "position:y", target_y, SCORE_TWEEN_TIME) \
