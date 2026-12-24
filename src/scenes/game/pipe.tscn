@@ -6,12 +6,12 @@
 size = Vector2(32, 200)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_78ao3"]
-size = Vector2(1, 100)
+size = Vector2(1, 160)
 
 [node name="Pipes" type="Node2D" unique_id=1664210649]
 
 [node name="TopPipe" type="StaticBody2D" parent="." unique_id=713871794]
-position = Vector2(0, -155)
+position = Vector2(0, -180)
 
 [node name="Sprite" type="Sprite2D" parent="TopPipe" unique_id=278179650]
 texture = ExtResource("1_78ao3")
@@ -20,7 +20,7 @@ texture = ExtResource("1_78ao3")
 shape = SubResource("RectangleShape2D_agoax")
 
 [node name="BottomPipe" type="StaticBody2D" parent="." unique_id=1997654499]
-position = Vector2(0, 155)
+position = Vector2(0, 180)
 
 [node name="Sprite" type="Sprite2D" parent="BottomPipe" unique_id=512862238]
 texture = ExtResource("1_78ao3")
