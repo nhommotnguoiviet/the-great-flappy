@@ -10,7 +10,8 @@ const FIRST_PIPE_X = 300.0
 const PIPE_SPACING = 360.0
 const SPAWN_AHEAD = 600.0
 const PIXELS_PER_METER = 32.0
-const RESTART_DELAY = 0.5
+const DEATH_PAUSE = 0.3
+const SCORE_TWEEN_TIME = 1.0
 const GAP_MIN_Y = -70.0
 const GAP_MAX_Y = 60.0
 
@@ -44,6 +45,13 @@ func _input(event: InputEvent) -> void:
 		get_tree().reload_current_scene()
 
 func _on_player_died() -> void:
-	await get_tree().create_timer(RESTART_DELAY).timeout
+	# Stop just above the restart text so the two don't overlap.
+	var target_y := restart_label.position.y - distance_label.size.y
+	var tween := create_tween()
+	tween.tween_property(distance_label, "position:y", target_y, SCORE_TWEEN_TIME) \
+		.set_delay(DEATH_PAUSE) \
+		.set_trans(Tween.TRANS_CUBIC) \
+		.set_ease(Tween.EASE_IN_OUT)
+	await tween.finished
 	restart_label.show()
 	can_restart = true
