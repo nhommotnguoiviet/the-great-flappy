@@ -28,6 +28,7 @@ tile_set = SubResource("TileSet_5cg1y")
 
 [node name="Player" parent="." unique_id=786630957 instance=ExtResource("1_fmq06")]
 z_index = 5
+collision_layer = 2
 motion_mode = 1
 
 [node name="Borders" type="StaticBody2D" parent="." unique_id=1055423347]
