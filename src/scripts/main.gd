@@ -29,7 +29,7 @@ func _process(_delta: float) -> void:
 	update_distance()
 
 func update_distance() -> void:
-	var meters := int(absf(player.position.x - start_x) / PIXELS_PER_METER)
+	var meters := int(maxf(player.position.x - start_x, 0.0) / PIXELS_PER_METER)
 	distance_label.text = "%dm" % meters
 
 func spawn_pipes() -> void:
