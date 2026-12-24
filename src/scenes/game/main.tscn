@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dgkc05w27os88" path="res://assets/sprites/tileset.png" id="1_4v3vr"]
 [ext_resource type="PackedScene" uid="uid://b5yamw7vstbpc" path="res://src/scenes/game/player.tscn" id="1_fmq06"]
+[ext_resource type="Script" uid="uid://57vq8rwkwowf" path="res://src/scripts/main.gd" id="2_main"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cofp1"]
 texture = ExtResource("1_4v3vr")
@@ -19,6 +20,7 @@ normal = Vector2(0, 1)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bottom"]
 
 [node name="Main" type="Node2D" unique_id=400356610]
+script = ExtResource("2_main")
 
 [node name="Background" type="Parallax2D" parent="." unique_id=2028260134]
 repeat_size = Vector2(640, 0)

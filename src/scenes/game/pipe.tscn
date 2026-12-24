@@ -30,6 +30,8 @@ flip_v = true
 shape = SubResource("RectangleShape2D_agoax")
 
 [node name="ScoreZone" type="Area2D" parent="." unique_id=2010881629]
+collision_layer = 0
+collision_mask = 2
 
 [node name="Collision" type="CollisionShape2D" parent="ScoreZone" unique_id=338064311]
 rotation = -0.0040960982
