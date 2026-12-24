@@ -15,10 +15,16 @@ run/main_scene="uid://b3ac8dm61kk8d"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+DeathApi="*res://src/scripts/death_api.gd"
+
 [display]
 
 window/size/viewport_width=640
 window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 mouse_cursor/custom_image="res://assets/images/cursor.png"
 
