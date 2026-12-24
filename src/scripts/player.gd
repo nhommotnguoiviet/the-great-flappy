@@ -8,6 +8,8 @@ signal died
 @onready var shotgun_sprite: Sprite2D = $Shotgun/ShotgunSprite
 @onready var nozzle: Node2D = $Shotgun/Nozzle
 @onready var charge_circle: TextureProgressBar = $ChargeCircle
+@onready var shotgun_fire_sfx: AudioStreamPlayer = $ShotgunFireSFX
+@onready var whoosh_sfx: AudioStreamPlayer = $WhooshSFX
 
 const Bullet = preload("res://src/scenes/game/bullet.tscn")
 
@@ -101,20 +103,22 @@ func jump() -> void:
 	
 	started = true
 	velocity.y = minf(velocity.y, FLAP_STRENGTH)
+	whoosh_sfx.play()
 
 func shoot(charge: float) -> void:
 	if not alive or cooldown > 0.0:
 		return
-
+	
 	aim()
 	var direction := shotgun.global_position.direction_to(get_global_mouse_position())
 	if direction == Vector2.ZERO:
 		return
-
+	
 	started = true
 	cooldown = FIRE_COOLDOWN
 	apply_recoil(-direction, lerpf(MIN_RECOIL, MAX_RECOIL, charge))
 	spawn_pellets(direction)
+	shotgun_fire_sfx.play()
 
 func apply_recoil(push: Vector2, strength: float) -> void:
 	var against := velocity.dot(push)

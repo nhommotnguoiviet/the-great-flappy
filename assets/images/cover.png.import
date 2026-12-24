@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://moustsink1wc"
-path="res://.godot/imported/tombstone.png-013cfdf7ef262607cd9aa93495b8a9d1.ctex"
+uid="uid://de5gsldt187dx"
+path="res://.godot/imported/cover.png-653472fbfb75bee98482f19ac896f049.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/tombstone.png"
-dest_files=["res://.godot/imported/tombstone.png-013cfdf7ef262607cd9aa93495b8a9d1.ctex"]
+source_file="res://assets/images/cover.png"
+dest_files=["res://.godot/imported/cover.png-653472fbfb75bee98482f19ac896f049.ctex"]
 
 [params]
 

@@ -5,9 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://bdr6xygiu6qi8" path="res://assets/sprites/shotgun.png" id="3_3u5dg"]
 [ext_resource type="Texture2D" uid="uid://drqvkjupsr7by" path="res://assets/sprites/charge-circle.png" id="4_charge"]
 [ext_resource type="Texture2D" uid="uid://brr0n6ggb3r2a" path="res://assets/sprites/charge-circle-fill.png" id="5_fill"]
+[ext_resource type="AudioStream" uid="uid://seuh5ewyqorv" path="res://assets/audio/sfx/shotgun-fire.wav" id="6_r8l5t"]
+[ext_resource type="AudioStream" uid="uid://bn5tb7vc5lv04" path="res://assets/audio/sfx/whoosh.mp3" id="7_cxl1m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h38y2"]
-size = Vector2(24, 20)
+size = Vector2(24, 18)
 
 [node name="Player" type="CharacterBody2D" unique_id=786630957]
 script = ExtResource("1_5cg1y")
@@ -17,7 +19,7 @@ position = Vector2(0, -10)
 texture = ExtResource("1_augp5")
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=265677503]
-position = Vector2(0, 2)
+position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_h38y2")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1292766342]
@@ -45,3 +47,11 @@ step = 0.0
 fill_mode = 4
 texture_under = ExtResource("4_charge")
 texture_progress = ExtResource("5_fill")
+
+[node name="ShotgunFireSFX" type="AudioStreamPlayer" parent="." unique_id=1054613912]
+stream = ExtResource("6_r8l5t")
+volume_db = -5.0
+
+[node name="WhooshSFX" type="AudioStreamPlayer" parent="." unique_id=421415663]
+stream = ExtResource("7_cxl1m")
+volume_db = -8.0
