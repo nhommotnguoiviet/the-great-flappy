@@ -30,4 +30,4 @@ position = Vector2(75, 0)
 texture = ExtResource("3_3u5dg")
 
 [node name="Nozzle" type="Node2D" parent="Shotgun" unique_id=142067831]
-position = Vector2(75, -5)
+position = Vector2(105, -5)

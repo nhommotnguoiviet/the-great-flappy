@@ -50,7 +50,11 @@ jump={
 "location": 0,
 "echo": false,
 "script": null
-), Object(InputEventMouseButton,
+)]
+}
+shoot={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,
 "resource_local_to_scene": false,
 "resource_name": "",
 "device": -1,
@@ -60,8 +64,8 @@ jump={
 "ctrl_pressed": false,
 "meta_pressed": false,
 "button_mask": 1,
-"position": Vector2(642, 21),
-"global_position": Vector2(651, 69),
+"position": Vector2(379, 15),
+"global_position": Vector2(388, 63),
 "factor": 1.0,
 "button_index": 1,
 "canceled": false,

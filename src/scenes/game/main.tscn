@@ -13,8 +13,10 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 sources/4 = SubResource("TileSetAtlasSource_cofp1")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4v3vr"]
-size = Vector2(640, 32)
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_top"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bottom"]
 
 [node name="Main" type="Node2D" unique_id=400356610]
 
@@ -34,9 +36,9 @@ motion_mode = 1
 [node name="Borders" type="StaticBody2D" parent="." unique_id=1055423347]
 
 [node name="Top" type="CollisionShape2D" parent="Borders" unique_id=1651699775]
-position = Vector2(120, -208)
-shape = SubResource("RectangleShape2D_4v3vr")
+position = Vector2(0, -192)
+shape = SubResource("WorldBoundaryShape2D_top")
 
 [node name="Bottom" type="CollisionShape2D" parent="Borders" unique_id=60702165]
-position = Vector2(120, 176)
-shape = SubResource("RectangleShape2D_4v3vr")
+position = Vector2(0, 160)
+shape = SubResource("WorldBoundaryShape2D_bottom")
